@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Company NDIS operations, usage and billing dashboard">
+  <title>Company — NDIS Operations</title>
+  <script>(function(){try{if(localStorage.getItem('vs_ndis:sidebarCollapsed')==='1'&&innerWidth>1024)document.documentElement.classList.add('sidebar-collapsed');var r=document.documentElement;var pal=localStorage.getItem('vs_ndis:palette');r.setAttribute('data-palette',['neutral','warm','cool'].includes(pal)?pal:'neutral');var fnt=localStorage.getItem('vs_ndis:font');r.setAttribute('data-font',['default','rounded','serif','compact'].includes(fnt)?fnt:'default');r.setAttribute('data-layout',localStorage.getItem('vs_ndis:layoutMode')==='topnav'?'topnav':'sidebar')}catch(e){console.error(e)}})();</script>
+  <link rel="stylesheet" href="styles.css?v=1.7.2">
+  <link rel="stylesheet" href="beginner-help.css?v=1.3.0">
+  <link rel="stylesheet" href="metric-help.css?v=1.0.0">
+  <link rel="stylesheet" href="modern-overlay.css?v=4.8">
+  <link rel="stylesheet" href="customer-checkout.css?v=1.0.0">
+  <link rel="stylesheet" href="customer-payments.css?v=1.0.2">
+  <link rel="stylesheet" href="public-landing.css?v=1.0.0">
+  <link rel="stylesheet" href="customer-portal.css?v=1.0.0">
+  <link rel="stylesheet" href="customer-experience.css?v=1.0.3">
+  <link rel="stylesheet" href="login.css?v=1.0.7">
+</head>
+<body>
+  <section id="publicLanding" class="public-landing">
+    <header class="public-header"><a class="public-brand" href="#home"><img class="brand-logo" alt="Company"><span><b>Company</b><small>NDIS Services</small></span></a><nav><a href="#services">Services</a><a href="#booking">Book a service</a><button class="btn primary" type="button" onclick="openPublicLogin('login')">Client Login</button></nav></header>
+    <main>
+      <section class="public-hero"><div><span class="public-kicker">NDIS SUPPORT, MADE SIMPLE</span><h1>Support that fits your goals and your schedule.</h1><p>Choose a service and preferred time. We’ll keep your booking ready while you securely sign in or register.</p><a class="btn primary" href="#booking">Book a service</a></div><div class="public-hero-card"><b>Plan with confidence</b><ul><li>Qualified support professionals</li><li>Clear booking confirmation</li><li>Secure test-mode checkout</li></ul></div></section>
+      <section id="services" class="public-section"><div class="public-section-head"><span class="public-kicker">OUR SERVICES</span><h2>Choose the support you need</h2></div><div class="public-services"><article><b>Daily Living Support</b><p>Practical assistance for everyday independence.</p></article><article><b>Community Participation</b><p>Support to connect, participate and pursue goals.</p></article><article><b>Support Coordination</b><p>Help understanding and coordinating your NDIS plan.</p></article></div></section>
+      <section id="booking" class="public-section public-booking"><div><span class="public-kicker">SERVICE BOOKING</span><h2>Reserve a preferred appointment</h2><p>Your selection is saved before login and transferred into checkout after Customer authentication.</p></div><form id="publicBookingForm" onsubmit="confirmPublicBooking(event)"><label>NDIS service<select name="service" required><option value="">Select a service</option><option value="Daily Living Support" data-price="120">Daily Living Support</option><option value="Community Participation" data-price="145">Community Participation</option><option value="Support Coordination" data-price="165">Support Coordination</option></select></label><div class="public-form-row"><label>Preferred date<input name="date" type="date" required></label><label>Preferred time<select name="time" required><option value="">Select a time</option><option>09:00</option><option>11:00</option><option>14:00</option><option>16:00</option></select></label></div><button class="btn primary wide">Confirm booking slot</button></form></section>
+    </main><footer>Company · NDIS Services</footer>
+  </section>
+  <section id="loginView" class="login hidden" role="dialog" aria-modal="true" aria-label="Client authentication">
+    <button class="public-modal-close" type="button" onclick="closePublicLogin()" aria-label="Close">×</button>
+    <form id="loginForm" class="login-card">
+      <div class="login-brand"><div class="brand-logo-wrap"><img class="brand-logo" alt="Company"></div></div>
+      <h1 data-i18n="app.title">NDIS Operations</h1>
+      <div class="login-tabs" role="tablist"><button type="button" role="tab" class="active" aria-selected="true" onclick="openPublicLogin('login')" data-i18n="login.signIn">Sign in</button><button type="button" role="tab" class="" aria-selected="false" onclick="openPublicLogin('register')">Create account</button></div>
+      <label class="field"><span class="sr-only" data-i18n="login.id">ID</span><input id="loginId" data-i18n-placeholder="login.idPlaceholder" placeholder="Username or email" required autocomplete="username"></label>
+      <label class="field"><span class="sr-only" data-i18n="login.password">Password</span><input id="loginPw" type="password" data-i18n-placeholder="login.passwordPlaceholder" placeholder="Enter password" required autocomplete="current-password"></label>
+      <button class="btn primary wide" data-i18n="login.signIn">Sign in</button><button type="button" class="app-google-login" onclick="window.startGoogleLogin&&window.startGoogleLogin()" aria-label="Sign in with Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A10.99 10.99 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.49 12c0-.73.13-1.44.35-2.09V7.07H2.18A10.98 10.98 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 0 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Sign in with Google</span></button>
+      <div class="field language-field"><span class="sr-only" data-i18n="settings.language">Language</span><div id="loginLanguageSelect" class="language-picker language-select"></div></div>
+      <div class="login-foot">Company · NDIS Services · Authorized users only</div>
+    </form>
+    <form id="registerForm" class="login-card hidden" onsubmit="registerPublicCustomer(event)">
+      <div class="login-brand"><div class="brand-logo-wrap"><img class="brand-logo" alt="Company"></div></div>
+      <h1>NDIS Operations</h1>
+      <div class="login-tabs" role="tablist"><button type="button" role="tab" class="" aria-selected="false" onclick="openPublicLogin('login')" data-i18n="login.signIn">Sign in</button><button type="button" role="tab" class="active" aria-selected="true" onclick="openPublicLogin('register')">Create account</button></div>
+      <label class="field"><span class="sr-only">Full name</span><input name="name" placeholder="Full name" required autocomplete="name"></label>
+      <label class="field"><span class="sr-only">Username or email</span><input name="email" type="text" placeholder="Username or email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label class="field"><span class="sr-only">Password</span><input name="password" type="password" placeholder="Password (min 8 characters)" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn primary wide">Register and continue</button><button type="button" class="app-google-login" onclick="window.startGoogleLogin&&window.startGoogleLogin()" aria-label="Sign up with Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A10.99 10.99 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.49 12c0-.73.13-1.44.35-2.09V7.07H2.18A10.98 10.98 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 0 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Sign in with Google</span></button>
+      <div class="field language-field"><span class="sr-only" data-i18n="settings.language">Language</span><div id="registerLanguageSelect" class="language-picker language-select"></div></div>
+      <div class="login-foot">Company · NDIS Services · Authorized users only</div>
+    </form>
+  </section>
+  <div id="appShell" class="shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <button class="sidebar-border-toggle" id="sidebarToggleBtn" type="button" aria-label="Toggle sidebar">
+        <svg class="icon-collapse" width="14" height="66" viewBox="0 0 14 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="tab-bg" d="M0 9L14 14.8182V51.1818L0 57V9Z" fill="white"/><path class="tab-arrow" d="M9.25031 29.3285V28.3622C9.25031 28.2785 9.15406 28.2322 9.08906 28.2835L3.45406 32.6847C3.40618 32.7219 3.36744 32.7696 3.34079 32.8241C3.31415 32.8786 3.30029 32.9384 3.30029 32.9991C3.30029 33.0597 3.31415 33.1196 3.34079 33.1741C3.36744 33.2286 3.40618 33.2762 3.45406 33.3135L9.08906 37.7147C9.15531 37.766 9.25031 37.7197 9.25031 37.636V36.6697C9.25031 36.6085 9.22156 36.5497 9.17406 36.5122L4.67406 32.9997L9.17406 29.486C9.22156 29.4485 9.25031 29.3897 9.25031 29.3285Z" fill="#8C8C8C"/></svg>
+        <svg class="icon-expand" width="14" height="66" viewBox="0 0 14 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="tab-bg" d="M0 8L14 13.8182V50.1818L0 56V8Z" fill="white"/><path class="tab-arrow" d="M9.77135 32.6853L4.13635 28.284C4.12162 28.2724 4.10393 28.2652 4.08529 28.2632C4.06666 28.2613 4.04784 28.2646 4.031 28.2728C4.01416 28.281 3.99999 28.2938 3.9901 28.3097C3.98021 28.3257 3.97501 28.344 3.9751 28.3628V29.329C3.9751 29.3903 4.00385 29.449 4.05135 29.4865L8.55135 33.0003L4.05135 36.514C4.0026 36.5515 3.9751 36.6103 3.9751 36.6715V37.6378C3.9751 37.7215 4.07135 37.7678 4.13635 37.7165L9.77135 33.3153C9.81924 33.2779 9.85799 33.2301 9.88464 33.1755C9.91128 33.121 9.92514 33.061 9.92514 33.0003C9.92514 32.9395 9.91128 32.8796 9.88464 32.825C9.85799 32.7704 9.81924 32.7226 9.77135 32.6853Z" fill="#8C8C8C"/></svg>
+      </button>
+      <div class="sidebar-content">
+          <div class="brand"><div class="brand-logo-wrap"><img class="brand-logo" alt="Company"></div><div class="brand-text"><b class="brand-company">Company</b><span class="brand-system" data-i18n="app.title">NDIS Operations</span><small class="brand-ver">v1.7-0</small></div></div>
+        <nav id="nav" class="nav"></nav>
+        <div class="side-foot"><span data-i18n="app.workspace">Operations workspace</span><br><span id="syncStamp" data-i18n="sync.local">Local mode · not synced</span></div>
+      </div>
+    </aside>
+    <div id="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="actions"><button id="menuBtn" class="btn ghost drawer" aria-label="Open menu">☰</button><input id="globalSearch" class="search" data-i18n-placeholder="common.search" placeholder="Search participants…"></div>
+        <div class="actions top-actions"><div id="languageSelect" class="language-picker"></div><button id="helpCenterBtn" class="icon-btn" aria-label="Dashboard guide" title="Dashboard guide">?</button><button id="notificationBtn" class="icon-btn" aria-label="Notifications">🔔<span id="notificationBadge" class="badge hidden">0</span></button><button id="syncBtn" class="btn soft">↻ <span class="label" data-i18n="common.sync">Sync</span></button><button id="themeBtn" class="icon-btn" aria-label="Theme">◐</button><button id="layoutBtn" class="icon-btn" aria-label="Switch sidebar/top layout" title="Switch sidebar/top layout">☰</button><button id="logoutBtn" class="btn ghost" data-i18n="common.signOut">Sign out</button></div>
+      </header>
+      <div class="main-grid">
+        <section id="content" class="content"></section>
+        <aside id="contextRail" class="context-rail" aria-label="Context rail"></aside>
+      </div>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="supabaseClient.js?v=2.2.0"></script>
+  <script src="i18n.east-asia.js?v=1.5.4"></script>
+  <script src="i18n.asia.js?v=1.5.4"></script>
+  <script src="i18n.europe.js?v=1.5.4"></script>
+  <script src="i18n.hi-tl.js?v=1.5.4"></script>
+  <script src="i18n.generated.js?v=1.5.21"></script>
+  <script src="help.east-asia.js?v=1.5.4"></script>
+  <script src="help.europe.js?v=1.5.4"></script>
+  <script src="help.asia.js?v=1.5.4"></script>
+  <script src="catalogue.ndis.js?v=1.5.20"></script>
+  <script src="localized-date-format.js?v=1.0.0"></script>
+<script src="public-landing.js?v=1.0.1"></script>
+<script src="customer-portal.js?v=1.0.3"></script>
+<script src="customer-experience.js?v=1.0.5"></script>
+<script src="customer-checkout.js?v=1.0.6"></script>
+<script src="app.js?v=1.7.5"></script>
+<script src="improvements.js?v=1.6.1"></script>
+  <script src="beginner-glossary.js?v=1.0.0"></script>
+  <script src="metric-glossary.js?v=1.0.0"></script>
+  <script src="beginner-help.js?v=1.1.0"></script>
+  <script src="metric-help.js?v=1.0.0"></script>
+  <script src="localized-date-picker.js?v=1.1.0"></script>
+  <script src="notification-highlight.js?v=1.0.1"></script>
+  <script src="ux-refactor.js?v=1.0.3"></script>
+  <script src="critical-fixes.js?v=1.0.2"></script>
+  <script src="account-layout.js?v=1.0.0"></script>
+  <script src="settings-permission-guard.js?v=1.0.1"></script>
+<script type="module" src="./vendor/skills/_bootstrap.js" data-app-skills-bootstrap></script>
+<script type="module" src="./vendor/skills/ndis-settings-extras.js?v=1.0.0"></script>
+<script type="module" src="./vendor/skills/ndis-sidebar-language-port.js?v=1.0.0"></script>
+<script src="account-auth.js?v=1.2.0"></script>
+</body>
+</html>

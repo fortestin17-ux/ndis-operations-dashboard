@@ -1,0 +1,1 @@
+(function(){const mark=()=>document.querySelectorAll('.beginner-term').forEach(b=>{const t=window.BEGINNER_GLOSSARY&&window.BEGINNER_GLOSSARY.terms[+b.dataset.beginner];if(t&&t.metric)b.classList.add('beginner-metric')});mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})})();

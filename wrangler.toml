@@ -1,0 +1,6 @@
+name = "ndis-operations-dashboard"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# SUPABASE_URL, SUPABASE_ANON_KEY and the optional Stripe keys are Pages secrets; set them in the
+# Cloudflare dashboard or with `wrangler pages secret put`.

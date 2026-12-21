@@ -1,0 +1,6 @@
+.stripe-payment-element{min-height:120px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.checkout-payment-error{color:#b42318;min-height:20px}
+.product-catalog{grid-column:1/-1}
+.product-catalog input{min-width:160px;width:100%}
+.customer-profile-card{display:grid;gap:14px;width:min(620px,calc(100vw - 28px))}.customer-profile-card .modal-head{align-items:flex-start}.cx-profile-action{white-space:nowrap}
+.customer-profile-page{width:min(760px,100%);margin:0 auto}.customer-profile-page .btn{justify-self:start;min-width:160px}
